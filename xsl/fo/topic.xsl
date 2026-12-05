@@ -467,6 +467,15 @@
         </xsl:choose>
       </xsl:variable>
 
+      <xsl:variable name="contrast-bg">
+        <xsl:if test="$suffixTokens = 'contrast'">
+          <xsl:call-template name="getBootstrapAttrValue">
+            <xsl:with-param name="attrSet" select="concat('__bg__', $theme)"/>
+            <xsl:with-param name="attrName" select="'background-color'"/>
+          </xsl:call-template>
+        </xsl:if>
+      </xsl:variable>
+
       <xsl:variable name="bar-color">
         <xsl:choose>
           <xsl:when test="string($bootstrap-surface-bg) != '' and not($bootstrap-alert-solid) and $isSubtle">
@@ -483,6 +492,9 @@
               </xsl:call-template>
             </xsl:variable>
             <xsl:value-of select="dita-ot:darken($image-bar, xs:double($bootstrap-surface-image-bar-factor))"/>
+          </xsl:when>
+          <xsl:when test="matches($contrast-bg, '^#([0-9a-fA-F]{3}){1,2}$')">
+            <xsl:value-of select="dita-ot:darken($contrast-bg, 0.6)"/>
           </xsl:when>
           <xsl:when test="$bootstrap-alert-solid and ($isSubtle or $icon-color-is-white)">
             <xsl:variable name="solid-bg">
